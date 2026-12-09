@@ -11,7 +11,7 @@ steps:
         key: "lint"
         cancel_on_build_failing: true
         plugins:
-          - docker#v5.14.0:
+          - docker#v5.15.0:
               image: "golangci/golangci-lint:v2.15.0-alpine"
               always-pull: true
               command: ["go", "tool", "task", "go:lint"]
@@ -21,7 +21,7 @@ steps:
         key: "go_test"
         cancel_on_build_failing: true
         plugins:
-          - docker#v5.14.0:
+          - docker#v5.15.0:
               image: "golang:1.27-alpine"
               always-pull: true
               command: ["go", "tool", "task", "go:test:cover"]
@@ -39,7 +39,7 @@ steps:
           - artifacts#v1.11.0:
               download: "coverage.out"
               step: "go_test"
-          - docker#v5.14.0:
+          - docker#v5.15.0:
               image: "sonarsource/sonar-scanner-cli:12.3"
               environment:
                 - "SONAR_TOKEN"
@@ -56,7 +56,7 @@ steps:
           - artifacts#v1.11.0:
               download: coverage.out
               step: "go_test"
-          - docker#v5.14.0:
+          - docker#v5.15.0:
               image: "sonarsource/sonar-scanner-cli:12.3"
               environment:
                 - "SONAR_TOKEN"
